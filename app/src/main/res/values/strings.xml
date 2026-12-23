@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">ShadowVoice</string>
+    <string name="accessibility_desc">تحكم صوتي كامل — يسمح بفتح التطبيقات والنقر والكتابة وإرسال الرسائل</string>
+</resources>
