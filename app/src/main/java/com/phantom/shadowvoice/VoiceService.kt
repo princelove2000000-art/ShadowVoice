@@ -2,6 +2,7 @@ package com.phantom.shadowvoice
 
 import android.app.*
 import android.content.Intent
+import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
 import androidx.core.app.NotificationCompat
@@ -25,7 +26,12 @@ class VoiceService : Service() {
     override fun onCreate() {
         super.onCreate()
         createChannel()
-        startForeground(NOTIF_ID, notification("ShadowVoice شغّال"))
+        val notif = notification("ShadowVoice شغّال")
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            startForeground(NOTIF_ID, notif, ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE)
+        } else {
+            startForeground(NOTIF_ID, notif)
+        }
 
         tts = TtsManager(this)
         tts.init { tts.speak("شادو جاهز") }
